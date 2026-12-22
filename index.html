@@ -3,9 +3,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#211039">
 <title>HELMI | قد تبدأ قصتك الجميلة بلقاء</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#160c25;color:white;font-family:Arial,Tahoma,sans-serif}
@@ -35,7 +36,7 @@ footer{text-align:center;padding:30px;color:#bdb2c9;border-top:1px solid #ffffff
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px;overflow:auto}
 .modal-box{background:#2b1a3b;padding:25px;border-radius:20px;width:min(100%,400px);position:relative;margin:auto}
 .modal-box h2{text-align:center}
-.modal-box input{width:100%;padding:14px;margin:9px 0;border-radius:10px;border:1px solid #ffffff30;background:#160c25;color:white}
+.modal-box input:not([type=checkbox]){width:100%;padding:14px;margin:9px 0;border-radius:10px;border:1px solid #ffffff30;background:#160c25;color:white}
 .modal-box button.action{width:100%;margin-top:10px}
 .close{position:absolute;top:8px;left:10px;background:transparent;color:white;font-size:24px}
 .tabs{display:flex;gap:8px;margin:20px 0}
@@ -43,201 +44,325 @@ footer{text-align:center;padding:30px;color:#bdb2c9;border-top:1px solid #ffffff
 #status{font-size:14px;line-height:1.7;text-align:center;color:#f5c5dc;min-height:25px}
 #account{font-size:13px;color:#f5c5dc;text-align:center}
 hr{border:0;border-top:1px solid #ffffff25;margin:18px 0}
-@media(max-width:600px){header{padding:15px 4%}nav{gap:6px}.hero{padding-top:45px}}
+@media(max-width:600px){
+header{padding:15px 4%}
+nav{gap:6px}
+.hero{padding-top:45px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">HELMI ♥</div>
- <nav>
-  <button class="lang" onclick="toggleLanguage()">EN</button>
-  <button class="primary" id="authButton" onclick="openModal()">دخول / تسجيل</button>
-  <button class="secondary" id="logoutButton" onclick="logout()" style="display:none">خروج</button>
- </nav>
+  <div class="logo">HELMI ♥</div>
+  <nav>
+    <button class="lang" onclick="toggleLanguage()">EN</button>
+    <button class="primary" id="authButton" onclick="openModal()">دخول / تسجيل</button>
+    <button class="secondary" id="logoutButton" onclick="logout()" style="display:none">خروج</button>
+  </nav>
 </header>
 
 <main>
 <section class="hero">
- <div style="color:#f28ab5">A NEW BEGINNING ♥</div>
- <h1 data-ar="قد تبدأ قصتك الجميلة <span>بلقاء</span>" data-en="Your beautiful story may <span>begin here</span>">قد تبدأ قصتك الجميلة <span>بلقاء</span></h1>
- <p data-ar="اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم." data-en="Discover people who share your interests and dreams around the world.">اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم.</p>
- <button class="primary" onclick="openModal()" data-ar="ابدأ رحلتك" data-en="Start your journey">ابدأ رحلتك</button>
- <p id="account"></p>
+  <div style="color:#f28ab5">A NEW BEGINNING ♥</div>
+  <h1 data-ar="قد تبدأ قصتك الجميلة <span>بلقاء</span>" data-en="Your beautiful story may <span>begin here</span>">قد تبدأ قصتك الجميلة <span>بلقاء</span></h1>
+  <p data-ar="اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم." data-en="Discover people who share your interests and dreams around the world.">اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم.</p>
+  <button class="primary" onclick="openModal()" data-ar="ابدأ رحلتك" data-en="Start your journey">ابدأ رحلتك</button>
+  <p id="account"></p>
 </section>
 
 <section class="section" id="discover">
- <h2 data-ar="قد تجد شخصاً مميزاً ✨" data-en="Someone special may be here ✨">قد تجد شخصاً مميزاً ✨</h2>
- <p class="sub" data-ar="معاينة تصميم الاكتشاف" data-en="Discovery design preview">معاينة تصميم الاكتشاف</p>
- <div class="cards">
-  <article class="card">
-   <div class="avatar">🌸</div>
-   <div class="card-content"><h3>ليلى · 26</h3><p>📍 بغداد</p><p>أحب السفر والقراءة والفن</p></div>
-   <div class="actions"><button class="circle secondary">✕</button><button class="circle primary">♥</button></div>
-  </article>
-  <article class="card">
-   <div class="avatar">🌿</div>
-   <div class="card-content"><h3>آدم · 29</h3><p>📍 باريس</p><p>أحب الموسيقى واكتشاف العالم</p></div>
-   <div class="actions"><button class="circle secondary">✕</button><button class="circle primary">♥</button></div>
-  </article>
-  <article class="card">
-   <div class="avatar">🌷</div>
-   <div class="card-content"><h3>نور · 25</h3><p>📍 دبي</p><p>أبحث عن حوار جميل واهتمامات مشتركة</p></div>
-   <div class="actions"><button class="circle secondary">✕</button><button class="circle primary">♥</button></div>
-  </article>
- </div>
- <div class="notice">
-  <h3>🔒 خصوصيتك أولويتنا</h3>
-  <p>الملفات المعروضة هنا أمثلة تصميمية وليست حسابات حقيقية.</p>
- </div>
+  <h2 data-ar="قد تجد شخصاً مميزاً ✨" data-en="Someone special may be here ✨">قد تجد شخصاً مميزاً ✨</h2>
+  <p class="sub" data-ar="معاينة تصميم الاكتشاف" data-en="Discovery design preview">معاينة تصميم الاكتشاف</p>
+
+  <div class="cards">
+    <article class="card">
+      <div class="avatar">🌸</div>
+      <div class="card-content">
+        <h3>ليلى · 26</h3>
+        <p>📍 بغداد</p>
+        <p>أحب السفر والقراءة والفن</p>
+      </div>
+      <div class="actions">
+        <button class="circle secondary" onclick="previewAction()">✕</button>
+        <button class="circle primary" onclick="previewAction()">♥</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="avatar">🌿</div>
+      <div class="card-content">
+        <h3>آدم · 29</h3>
+        <p>📍 باريس</p>
+        <p>أحب الموسيقى واكتشاف العالم</p>
+      </div>
+      <div class="actions">
+        <button class="circle secondary" onclick="previewAction()">✕</button>
+        <button class="circle primary" onclick="previewAction()">♥</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="avatar">🌷</div>
+      <div class="card-content">
+        <h3>نور · 25</h3>
+        <p>📍 دبي</p>
+        <p>أبحث عن حوار جميل واهتمامات مشتركة</p>
+      </div>
+      <div class="actions">
+        <button class="circle secondary" onclick="previewAction()">✕</button>
+        <button class="circle primary" onclick="previewAction()">♥</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="notice">
+    <h3>🔒 خصوصيتك أولويتنا</h3>
+    <p>الملفات المعروضة هنا أمثلة تصميمية وليست حسابات حقيقية.</p>
+  </div>
 </section>
 </main>
 
 <footer>HELMI © 2026 · للبالغين 18 عاماً فما فوق · قد تبدأ قصتك الجميلة بلقاء ♥</footer>
 
 <div class="modal" id="modal">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">×</button>
-  <h2>مرحباً بك في حلمي ♥</h2>
-  <div class="tabs">
-   <button class="primary" onclick="showTab('signup')">إنشاء حساب</button>
-   <button class="secondary" onclick="showTab('login')">تسجيل الدخول</button>
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>مرحباً بك في حلمي ♥</h2>
+
+    <div class="tabs">
+      <button class="primary" onclick="showTab('signup')">إنشاء حساب</button>
+      <button class="secondary" onclick="showTab('login')">تسجيل الدخول</button>
+    </div>
+
+    <form id="signupForm">
+      <input id="signupEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+      <input id="signupPassword" type="password" placeholder="كلمة المرور (8 أحرف على الأقل)" minlength="8" autocomplete="new-password" required>
+      <label style="font-size:13px;color:#ddd">
+        <input id="adultCheck" type="checkbox" required style="width:auto">
+        أؤكد أن عمري 18 عاماً أو أكثر.
+      </label>
+      <button class="primary action" type="submit">إنشاء حساب</button>
+    </form>
+
+    <form id="loginForm" style="display:none">
+      <input id="loginEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+      <input id="loginPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+      <button class="primary action" type="submit">دخول</button>
+    </form>
+
+    <hr>
+    <button class="secondary action" onclick="googleLogin()">المتابعة باستخدام Google</button>
+    <p id="status" aria-live="polite"></p>
   </div>
-
-  <form id="signupForm">
-   <input id="signupEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
-   <input id="signupPassword" type="password" placeholder="كلمة المرور (8 أحرف على الأقل)" minlength="8" autocomplete="new-password" required>
-   <label style="font-size:13px;color:#ddd">
-    <input id="adultCheck" type="checkbox" required style="width:auto">
-    أؤكد أن عمري 18 عاماً أو أكثر.
-   </label>
-   <button class="primary action" type="submit">إنشاء حساب</button>
-  </form>
-
-  <form id="loginForm" style="display:none">
-   <input id="loginEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
-   <input id="loginPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
-   <button class="primary action" type="submit">دخول</button>
-  </form>
-
-  <hr>
-  <button class="secondary action" onclick="googleLogin()">المتابعة باستخدام Google</button>
-  <p id="status" aria-live="polite"></p>
- </div>
 </div>
 
+<!-- تحميل مكتبة Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = 'https://aoahhyyqzbmkhybhsxas.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_c5p52LYN5RkebLZP4qwDyA_WOjnHyML';
 
-const supabase = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
+<script>
+// إعداد الاتصال بقاعدة بيانات HELMI
+const SUPABASE_URL = 'https://aoahhyyqzbmkhybhsxas.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_c5p52LYN5RkebLZ4PqwDyA_WOjnHyML';
+
+// إنشاء اتصال واحد فقط
+window.helmiSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
-let currentLang='ar';
+let currentLang = 'ar';
 
-function openModal(){
- document.getElementById('modal').style.display='flex';
- showTab('signup');
-}
-function closeModal(){
- document.getElementById('modal').style.display='none';
-}
-function showTab(tab){
- document.getElementById('signupForm').style.display=tab==='signup'?'block':'none';
- document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
- setStatus('');
-}
+window.openModal = function(){
+  document.getElementById('modal').style.display = 'flex';
+  showTab('signup');
+};
+
+window.closeModal = function(){
+  document.getElementById('modal').style.display = 'none';
+};
+
+window.showTab = function(tab){
+  document.getElementById('signupForm').style.display =
+    tab === 'signup' ? 'block' : 'none';
+  document.getElementById('loginForm').style.display =
+    tab === 'login' ? 'block' : 'none';
+  setStatus('');
+};
+
 function setStatus(message){
- document.getElementById('status').textContent=message;
+  document.getElementById('status').textContent = message;
 }
 
-document.getElementById('signupForm').addEventListener('submit',async function(e){
- e.preventDefault();
- const email=document.getElementById('signupEmail').value.trim();
- const password=document.getElementById('signupPassword').value;
- const adult=document.getElementById('adultCheck').checked;
- if(!adult){setStatus('يجب تأكيد أن عمرك 18 عاماً أو أكثر.');return;}
- setStatus('جارٍ إنشاء الحساب...');
- const {data,error}=await supabase.auth.signUp({
-  email,
-  password,
-  options:{emailRedirectTo:window.location.origin+window.location.pathname}
- });
- if(error){setStatus('تعذر التسجيل: '+error.message);return;}
- if(data.session){
-  setStatus('تم إنشاء الحساب وتسجيل الدخول بنجاح.');
- }else{
-  setStatus('تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط رابط التأكيد.');
- }
+window.previewAction = function(){
+  alert('هذه معاينة تجريبية. ميزة الإعجاب والتخطي ستُفعّل لاحقاً.');
+};
+
+// إنشاء حساب جديد
+document.getElementById('signupForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  const adult = document.getElementById('adultCheck').checked;
+
+  if(!adult){
+    setStatus('يجب تأكيد أن عمرك 18 عاماً أو أكثر.');
+    return;
+  }
+
+  setStatus('جارٍ إنشاء الحساب...');
+
+  try{
+    const {data,error} = await window.helmiSupabase.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if(error){
+      setStatus('تعذر التسجيل: ' + error.message);
+      return;
+    }
+
+    if(data.session){
+      setStatus('تم إنشاء الحساب وتسجيل الدخول بنجاح.');
+    }else{
+      setStatus('تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط رابط التأكيد.');
+    }
+  }catch(error){
+    setStatus('حدث خطأ أثناء التسجيل: ' + error.message);
+  }
 });
 
-document.getElementById('loginForm').addEventListener('submit',async function(e){
- e.preventDefault();
- const email=document.getElementById('loginEmail').value.trim();
- const password=document.getElementById('loginPassword').value;
- setStatus('جارٍ تسجيل الدخول...');
- const {error}=await supabase.auth.signInWithPassword({email,password});
- if(error){setStatus('تعذر الدخول: '+error.message);return;}
- setStatus('تم تسجيل الدخول بنجاح.');
- closeModal();
+// تسجيل الدخول بالبريد وكلمة المرور
+document.getElementById('loginForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  setStatus('جارٍ تسجيل الدخول...');
+
+  try{
+    const {data,error} = await window.helmiSupabase.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if(error){
+      setStatus('تعذر الدخول: ' + error.message);
+      return;
+    }
+
+    setStatus('تم تسجيل الدخول بنجاح.');
+    closeModal();
+    updateAccount(data.user);
+  }catch(error){
+    setStatus('حدث خطأ أثناء الدخول: ' + error.message);
+  }
 });
 
-async function googleLogin(){
- setStatus('جارٍ الانتقال إلى Google...');
- const {error}=await supabase.auth.signInWithOAuth({
-  provider:'google',
-  options:{redirectTo:window.location.origin+window.location.pathname}
- });
- if(error)setStatus('تعذر الدخول باستخدام Google: '+error.message);
-}
+// تسجيل الدخول باستخدام Google
+window.googleLogin = async function(){
+  setStatus('جارٍ الانتقال إلى Google...');
 
-async function logout(){
- const {error}=await supabase.auth.signOut();
- if(error){alert(error.message);return;}
- updateAccount(null);
-}
+  try{
+    const {error} = await window.helmiSupabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if(error){
+      setStatus('تعذر الدخول باستخدام Google: ' + error.message);
+    }
+  }catch(error){
+    setStatus('حدث خطأ: ' + error.message);
+  }
+};
+
+// تسجيل الخروج
+window.logout = async function(){
+  try{
+    const {error} = await window.helmiSupabase.auth.signOut();
+
+    if(error){
+      alert(error.message);
+      return;
+    }
+
+    updateAccount(null);
+  }catch(error){
+    alert('حدث خطأ أثناء تسجيل الخروج: ' + error.message);
+  }
+};
 
 function updateAccount(user){
- const authButton=document.getElementById('authButton');
- const logoutButton=document.getElementById('logoutButton');
- const account=document.getElementById('account');
- if(user){
-  authButton.style.display='none';
-  logoutButton.style.display='inline-block';
-  account.textContent='أهلاً بك! '+user.email;
- }else{
-  authButton.style.display='inline-block';
-  logoutButton.style.display='none';
-  account.textContent='';
- }
+  const authButton = document.getElementById('authButton');
+  const logoutButton = document.getElementById('logoutButton');
+  const account = document.getElementById('account');
+
+  if(user){
+    authButton.style.display = 'none';
+    logoutButton.style.display = 'inline-block';
+    account.textContent = 'أهلاً بك! ' + user.email;
+  }else{
+    authButton.style.display = 'inline-block';
+    logoutButton.style.display = 'none';
+    account.textContent = '';
+  }
 }
 
-supabase.auth.onAuthStateChange((event,session)=>{
- updateAccount(session?.user??null);
+// متابعة حالة تسجيل الدخول
+window.helmiSupabase.auth.onAuthStateChange((event,session)=>{
+  updateAccount(session?.user ?? null);
 });
 
+// استرجاع الجلسة عند فتح الموقع
 async function loadSession(){
- const {data,error}=await supabase.auth.getSession();
- if(error){console.error(error);return;}
- updateAccount(data.session?.user??null);
+  try{
+    const {data,error} = await window.helmiSupabase.auth.getSession();
+
+    if(error){
+      console.error(error);
+      return;
+    }
+
+    updateAccount(data.session?.user ?? null);
+  }catch(error){
+    console.error('Session error:', error);
+  }
 }
+
 loadSession();
 
-function toggleLanguage(){
- currentLang=currentLang==='ar'?'en':'ar';
- document.documentElement.lang=currentLang;
- document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-ar]').forEach(el=>{
-  el.innerHTML=el.getAttribute('data-'+currentLang);
- });
- document.querySelector('.lang').textContent=currentLang==='ar'?'EN':'AR';
-}
+// تبديل اللغة
+window.toggleLanguage = function(){
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-ar]').forEach(el=>{
+    el.innerHTML = el.getAttribute('data-' + currentLang);
+  });
+
+  document.querySelector('.lang').textContent =
+    currentLang === 'ar' ? 'EN' : 'AR';
+};
+
+// إغلاق النافذة عند الضغط خارجها
 document.getElementById('modal').addEventListener('click',e=>{
- if(e.target.id==='modal')closeModal();
+  if(e.target.id === 'modal'){
+    closeModal();
+  }
 });
 </script>
+
 </body>
 </html>
