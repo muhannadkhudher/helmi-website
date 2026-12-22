@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211039">
+<title>HELMI | قد تبدأ قصتك الجميلة بلقاء</title>
+<style>
+:root {
+  --purple:#26113f;
+  --purple2:#49246b;
+  --pink:#f28ab5;
+  --white:#fff;
+  --muted:#bdb2c9;
+  --bg:#160c25;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
+  color:white;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 7%;
+  background:#211039;
+  border-bottom:1px solid #ffffff18;
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px;color:#f28ab5}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:25px;
+  padding:12px 22px;
+  font-weight:bold;
+}
+.primary{background:var(--pink);color:#291139}
+.secondary{background:#ffffff15;color:white;border:1px solid #ffffff30}
+.lang{background:transparent;color:white;border:1px solid #ffffff55}
+.hero{
+  text-align:center;
+  padding:65px 20px 45px;
+  background:radial-gradient(ellipse at top,#56306c 0%,#26113f 48%,#160c25 100%);
+}
+.hero h1{font-size:clamp(34px,6vw,62px);margin:10px 0}
+.hero h1 span{color:var(--pink)}
+.hero p{color:#e0d4e9;font-size:18px;line-height:1.8}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.section{max-width:1100px;margin:auto;padding:40px 20px}
+.section h2{text-align:center;font-size:28px}
+.section p.sub{text-align:center;color:var(--muted)}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.card{
+  background:#2b1a3b;
+  border:1px solid #ffffff18;
+  border-radius:22px;
+  overflow:hidden;
+  text-align:center;
+}
+.avatar{
+  height:210px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:85px;
+  background:linear-gradient(135deg,#56306c,#bd638f);
+}
+.card:nth-child(2) .avatar{background:linear-gradient(135deg,#314c69,#9b719c)}
+.card:nth-child(3) .avatar{background:linear-gradient(135deg,#76505b,#d28a92)}
+.card-content{padding:18px}
+.card-content h3{margin:5px}
+.card-content p{color:#c8bdd2;font-size:14px}
+.actions{display:flex;justify-content:center;gap:12px;padding:0 0 20px}
+.circle{
+  width:48px;height:48px;border-radius:50%;
+  font-size:22px;padding:0;
+}
+.pass{background:#ffffff18;color:white}
+.like{background:#f28ab5;color:#291139}
+.notice{
+  background:#2b1a3b;
+  border:1px solid #ffffff20;
+  border-radius:18px;
+  padding:24px;
+  text-align:center;
+  margin-top:40px;
+}
+footer{
+  padding:30px 15px;
+  text-align:center;
+  color:#bdb2c9;
+  border-top:1px solid #ffffff18;
+  font-size:13px;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-box{
+  background:#2b1a3b;
+  padding:28px;
+  border-radius:20px;
+  width:min(100%,390px);
+  position:relative;
+}
+.modal-box h2{text-align:center}
+.modal-box input{
+  display:block;width:100%;padding:14px;margin:12px 0;
+  border-radius:10px;border:1px solid #ffffff30;
+  background:#160c25;color:white;
+}
+.modal-box .primary{width:100%;margin-top:10px}
+.close{position:absolute;top:10px;left:12px;background:transparent;color:white;font-size:22px}
+@media(max-width:600px){
+  header{padding:15px 5%}
+  nav a{display:none}
+  .hero{padding-top:45px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HELMI ♥</div>
+  <nav>
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#discover" data-ar="اكتشف" data-en="Discover">اكتشف</a>
+    <a href="#about" data-ar="عن حلمي" data-en="About">عن حلمي</a>
+    <button class="lang" onclick="toggleLanguage()">EN</button>
+    <button class="primary" onclick="openModal()" data-ar="دخول / تسجيل" data-en="Login / Join">دخول / تسجيل</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div style="color:#f28ab5;font-weight:bold">A NEW BEGINNING ♥</div>
+  <h1 data-ar="قد تبدأ قصتك الجميلة <span>بلقاء</span>" data-en="Your beautiful story may <span>begin here</span>">قد تبدأ قصتك الجميلة <span>بلقاء</span></h1>
+  <p data-ar="اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم." data-en="Discover people who share your interests and dreams around the world.">اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم.</p>
+  <div class="hero-actions">
+    <button class="primary" onclick="openModal()" data-ar="ابدأ رحلتك" data-en="Start your journey">ابدأ رحلتك</button>
+    <button class="secondary" onclick="document.getElementById('discover').scrollIntoView()" data-ar="اكتشف الآن" data-en="Discover now">اكتشف الآن</button>
+  </div>
+</section>
+
+<section class="section" id="discover">
+  <h2 data-ar="قد تجد شخصاً مميزاً ✨" data-en="Someone special may be here ✨">قد تجد شخصاً مميزاً ✨</h2>
+  <p class="sub" data-ar="تعرّف على واجهة الاكتشاف في حلمي" data-en="Explore the HELMI discovery experience">تعرّف على واجهة الاكتشاف في حلمي</p>
+  <div class="cards" id="profiles"></div>
+  <div class="notice">
+    <h3 data-ar="خصوصيتك أولويتنا 🔒" data-en="Your privacy comes first 🔒">خصوصيتك أولويتنا 🔒</h3>
+    <p data-ar="هذه مجرد معاينة تجريبية. الصور والملفات الشخصية الحقيقية ستظهر بعد التسجيل وموافقة أصحابها." data-en="This is a demo preview. Real profiles and photos will appear after registration and user consent.">هذه مجرد معاينة تجريبية. الصور والملفات الشخصية الحقيقية ستظهر بعد التسجيل وموافقة أصحابها.</p>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2 data-ar="حلمك يبدأ بخطوة" data-en="Every dream begins with a step">حلمك يبدأ بخطوة</h2>
+  <p class="sub" data-ar="منصة عالمية للتعارف والتواصل وبناء علاقات قائمة على الاهتمامات والاحترام." data-en="A global platform for meeting people and building connections through shared interests and respect.">منصة عالمية للتعارف والتواصل وبناء علاقات قائمة على الاهتمامات والاحترام.</p>
+</section>
+</main>
+
+<footer>
+  HELMI © 2026 ·
+  <span data-ar="للبالغين 18 عاماً فما فوق" data-en="For adults aged 18 and over">للبالغين 18 عاماً فما فوق</span>
+  <br><br>
+  <span data-ar="قد تبدأ قصتك الجميلة بلقاء ♥" data-en="Your beautiful story may begin with a meeting ♥">قد تبدأ قصتك الجميلة بلقاء ♥</span>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2 data-ar="مرحباً بك في حلمي ♥" data-en="Welcome to HELMI ♥">مرحباً بك في حلمي ♥</h2>
+    <p style="text-align:center;color:#c8bdd2" data-ar="التسجيل التجريبي - غير متصل بقاعدة البيانات بعد" data-en="Demo registration - not connected to the database yet">التسجيل التجريبي - غير متصل بقاعدة البيانات بعد</p>
+    <input type="text" placeholder="الاسم / Name">
+    <input type="email" placeholder="البريد الإلكتروني / Email">
+    <input type="password" placeholder="كلمة المرور / Password">
+    <button class="primary" onclick="alert(currentLang==='ar'?'هذه واجهة تجريبية فقط. سنربط التسجيل لاحقاً.':'This is a demo only. Registration will be connected later.')" data-ar="إنشاء حساب" data-en="Create account">إنشاء حساب</button>
+  </div>
+</div>
+
+<script>
+let currentLang='ar';
+let index=0;
+
+const profiles=[
+ {name:'ليلى',age:26,city:'بغداد',emoji:'🌸',bio:'أحب السفر والقراءة والفن'},
+ {name:'آدم',age:29,city:'باريس',emoji:'🌿',bio:'أحب الموسيقى واكتشاف العالم'},
+ {name:'نور',age:25,city:'دبي',emoji:'🌷',bio:'أبحث عن حوار جميل واهتمامات مشتركة'}
+];
+
+function renderProfiles(){
+ const box=document.getElementById('profiles');
+ box.innerHTML='';
+ profiles.forEach((p,i)=>{
+  box.innerHTML+=`
+  <article class="card">
+   <div class="avatar">${p.emoji}</div>
+   <div class="card-content">
+    <h3>${p.name} · ${p.age}</h3>
+    <p>📍 ${p.city}</p>
+    <p>${p.bio}</p>
+   </div>
+   <div class="actions">
+    <button class="circle pass" onclick="nextProfile()" aria-label="Skip">✕</button>
+    <button class="circle like" onclick="likeProfile()" aria-label="Like">♥</button>
+   </div>
+  </article>`;
+ });
+}
+function nextProfile(){
+ index++;
+ if(index>=profiles.length) index=0;
+ alert(currentLang==='ar'?'تم تجاوز الملف التجريبي':'Demo profile skipped');
+}
+function likeProfile(){
+ alert(currentLang==='ar'?'إعجاب تجريبي! التسجيل والمطابقة سيضافان لاحقاً.':'Demo like! Registration and matching will be added later.');
+ nextProfile();
+}
+function toggleLanguage(){
+ currentLang=currentLang==='ar'?'en':'ar';
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-ar]').forEach(el=>{
+  el.innerHTML=el.getAttribute('data-'+currentLang);
+ });
+ document.querySelector('.lang').textContent=currentLang==='ar'?'EN':'AR';
+}
+function openModal(){document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+document.getElementById('modal').addEventListener('click',e=>{
+ if(e.target.id==='modal')closeModal();
+});
+renderProfiles();
+</script>
+</body>
+</html>
