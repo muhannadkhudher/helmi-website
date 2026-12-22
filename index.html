@@ -3,235 +3,229 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#211039">
 <title>HELMI | قد تبدأ قصتك الجميلة بلقاء</title>
 <style>
-:root {
-  --purple:#26113f;
-  --purple2:#49246b;
-  --pink:#f28ab5;
-  --white:#fff;
-  --muted:#bdb2c9;
-  --bg:#160c25;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Tahoma,sans-serif;
-  background:var(--bg);
-  color:white;
-}
-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:18px 7%;
-  background:#211039;
-  border-bottom:1px solid #ffffff18;
-}
-.logo{font-size:29px;font-weight:900;letter-spacing:2px;color:#f28ab5}
-nav{display:flex;gap:20px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:14px}
-button{
-  cursor:pointer;
-  border:0;
-  border-radius:25px;
-  padding:12px 22px;
-  font-weight:bold;
-}
-.primary{background:var(--pink);color:#291139}
-.secondary{background:#ffffff15;color:white;border:1px solid #ffffff30}
+body{margin:0;background:#160c25;color:white;font-family:Arial,Tahoma,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:#211039}
+.logo{font-size:28px;font-weight:900;color:#f28ab5}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:25px;padding:12px 20px;font-weight:bold}
+.primary{background:#f28ab5;color:#291139}
+.secondary{background:#ffffff15;color:white;border:1px solid #ffffff40}
 .lang{background:transparent;color:white;border:1px solid #ffffff55}
-.hero{
-  text-align:center;
-  padding:65px 20px 45px;
-  background:radial-gradient(ellipse at top,#56306c 0%,#26113f 48%,#160c25 100%);
-}
-.hero h1{font-size:clamp(34px,6vw,62px);margin:10px 0}
-.hero h1 span{color:var(--pink)}
-.hero p{color:#e0d4e9;font-size:18px;line-height:1.8}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-.section{max-width:1100px;margin:auto;padding:40px 20px}
-.section h2{text-align:center;font-size:28px}
-.section p.sub{text-align:center;color:var(--muted)}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:20px;
-  margin-top:30px;
-}
-.card{
-  background:#2b1a3b;
-  border:1px solid #ffffff18;
-  border-radius:22px;
-  overflow:hidden;
-  text-align:center;
-}
-.avatar{
-  height:210px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:85px;
-  background:linear-gradient(135deg,#56306c,#bd638f);
-}
-.card:nth-child(2) .avatar{background:linear-gradient(135deg,#314c69,#9b719c)}
-.card:nth-child(3) .avatar{background:linear-gradient(135deg,#76505b,#d28a92)}
-.card-content{padding:18px}
-.card-content h3{margin:5px}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at top,#56306c,#26113f 55%,#160c25)}
+.hero h1{font-size:clamp(34px,6vw,60px)}
+.hero h1 span{color:#f28ab5}
+.hero p{color:#e0d4e9;line-height:1.8;font-size:18px}
+.section{max-width:1000px;margin:auto;padding:40px 20px}
+.section h2{text-align:center}
+.sub{text-align:center;color:#bdb2c9}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px}
+.card{background:#2b1a3b;border-radius:20px;overflow:hidden;text-align:center}
+.avatar{height:180px;display:grid;place-items:center;font-size:80px;background:linear-gradient(135deg,#56306c,#bd638f)}
+.card-content{padding:15px}
 .card-content p{color:#c8bdd2;font-size:14px}
-.actions{display:flex;justify-content:center;gap:12px;padding:0 0 20px}
-.circle{
-  width:48px;height:48px;border-radius:50%;
-  font-size:22px;padding:0;
-}
-.pass{background:#ffffff18;color:white}
-.like{background:#f28ab5;color:#291139}
-.notice{
-  background:#2b1a3b;
-  border:1px solid #ffffff20;
-  border-radius:18px;
-  padding:24px;
-  text-align:center;
-  margin-top:40px;
-}
-footer{
-  padding:30px 15px;
-  text-align:center;
-  color:#bdb2c9;
-  border-top:1px solid #ffffff18;
-  font-size:13px;
-}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:10;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.modal-box{
-  background:#2b1a3b;
-  padding:28px;
-  border-radius:20px;
-  width:min(100%,390px);
-  position:relative;
-}
+.actions{padding-bottom:18px}
+.circle{width:45px;height:45px;border-radius:50%;font-size:20px;padding:0;margin:0 5px}
+.notice{background:#2b1a3b;padding:22px;border-radius:18px;text-align:center;margin-top:35px}
+footer{text-align:center;padding:30px;color:#bdb2c9;border-top:1px solid #ffffff20}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.modal-box{background:#2b1a3b;padding:25px;border-radius:20px;width:min(100%,400px);position:relative;margin:auto}
 .modal-box h2{text-align:center}
-.modal-box input{
-  display:block;width:100%;padding:14px;margin:12px 0;
-  border-radius:10px;border:1px solid #ffffff30;
-  background:#160c25;color:white;
-}
-.modal-box .primary{width:100%;margin-top:10px}
-.close{position:absolute;top:10px;left:12px;background:transparent;color:white;font-size:22px}
-@media(max-width:600px){
-  header{padding:15px 5%}
-  nav a{display:none}
-  .hero{padding-top:45px}
-}
+.modal-box input{width:100%;padding:14px;margin:9px 0;border-radius:10px;border:1px solid #ffffff30;background:#160c25;color:white}
+.modal-box button.action{width:100%;margin-top:10px}
+.close{position:absolute;top:8px;left:10px;background:transparent;color:white;font-size:24px}
+.tabs{display:flex;gap:8px;margin:20px 0}
+.tabs button{flex:1}
+#status{font-size:14px;line-height:1.7;text-align:center;color:#f5c5dc;min-height:25px}
+#account{font-size:13px;color:#f5c5dc;text-align:center}
+hr{border:0;border-top:1px solid #ffffff25;margin:18px 0}
+@media(max-width:600px){header{padding:15px 4%}nav{gap:6px}.hero{padding-top:45px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">HELMI ♥</div>
-  <nav>
-    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-    <a href="#discover" data-ar="اكتشف" data-en="Discover">اكتشف</a>
-    <a href="#about" data-ar="عن حلمي" data-en="About">عن حلمي</a>
-    <button class="lang" onclick="toggleLanguage()">EN</button>
-    <button class="primary" onclick="openModal()" data-ar="دخول / تسجيل" data-en="Login / Join">دخول / تسجيل</button>
-  </nav>
+ <div class="logo">HELMI ♥</div>
+ <nav>
+  <button class="lang" onclick="toggleLanguage()">EN</button>
+  <button class="primary" id="authButton" onclick="openModal()">دخول / تسجيل</button>
+  <button class="secondary" id="logoutButton" onclick="logout()" style="display:none">خروج</button>
+ </nav>
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div style="color:#f28ab5;font-weight:bold">A NEW BEGINNING ♥</div>
-  <h1 data-ar="قد تبدأ قصتك الجميلة <span>بلقاء</span>" data-en="Your beautiful story may <span>begin here</span>">قد تبدأ قصتك الجميلة <span>بلقاء</span></h1>
-  <p data-ar="اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم." data-en="Discover people who share your interests and dreams around the world.">اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم.</p>
-  <div class="hero-actions">
-    <button class="primary" onclick="openModal()" data-ar="ابدأ رحلتك" data-en="Start your journey">ابدأ رحلتك</button>
-    <button class="secondary" onclick="document.getElementById('discover').scrollIntoView()" data-ar="اكتشف الآن" data-en="Discover now">اكتشف الآن</button>
-  </div>
+<section class="hero">
+ <div style="color:#f28ab5">A NEW BEGINNING ♥</div>
+ <h1 data-ar="قد تبدأ قصتك الجميلة <span>بلقاء</span>" data-en="Your beautiful story may <span>begin here</span>">قد تبدأ قصتك الجميلة <span>بلقاء</span></h1>
+ <p data-ar="اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم." data-en="Discover people who share your interests and dreams around the world.">اكتشف أشخاصاً يشاركونك الاهتمامات والأحلام حول العالم.</p>
+ <button class="primary" onclick="openModal()" data-ar="ابدأ رحلتك" data-en="Start your journey">ابدأ رحلتك</button>
+ <p id="account"></p>
 </section>
 
 <section class="section" id="discover">
-  <h2 data-ar="قد تجد شخصاً مميزاً ✨" data-en="Someone special may be here ✨">قد تجد شخصاً مميزاً ✨</h2>
-  <p class="sub" data-ar="تعرّف على واجهة الاكتشاف في حلمي" data-en="Explore the HELMI discovery experience">تعرّف على واجهة الاكتشاف في حلمي</p>
-  <div class="cards" id="profiles"></div>
-  <div class="notice">
-    <h3 data-ar="خصوصيتك أولويتنا 🔒" data-en="Your privacy comes first 🔒">خصوصيتك أولويتنا 🔒</h3>
-    <p data-ar="هذه مجرد معاينة تجريبية. الصور والملفات الشخصية الحقيقية ستظهر بعد التسجيل وموافقة أصحابها." data-en="This is a demo preview. Real profiles and photos will appear after registration and user consent.">هذه مجرد معاينة تجريبية. الصور والملفات الشخصية الحقيقية ستظهر بعد التسجيل وموافقة أصحابها.</p>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <h2 data-ar="حلمك يبدأ بخطوة" data-en="Every dream begins with a step">حلمك يبدأ بخطوة</h2>
-  <p class="sub" data-ar="منصة عالمية للتعارف والتواصل وبناء علاقات قائمة على الاهتمامات والاحترام." data-en="A global platform for meeting people and building connections through shared interests and respect.">منصة عالمية للتعارف والتواصل وبناء علاقات قائمة على الاهتمامات والاحترام.</p>
+ <h2 data-ar="قد تجد شخصاً مميزاً ✨" data-en="Someone special may be here ✨">قد تجد شخصاً مميزاً ✨</h2>
+ <p class="sub" data-ar="معاينة تصميم الاكتشاف" data-en="Discovery design preview">معاينة تصميم الاكتشاف</p>
+ <div class="cards">
+  <article class="card">
+   <div class="avatar">🌸</div>
+   <div class="card-content"><h3>ليلى · 26</h3><p>📍 بغداد</p><p>أحب السفر والقراءة والفن</p></div>
+   <div class="actions"><button class="circle secondary">✕</button><button class="circle primary">♥</button></div>
+  </article>
+  <article class="card">
+   <div class="avatar">🌿</div>
+   <div class="card-content"><h3>آدم · 29</h3><p>📍 باريس</p><p>أحب الموسيقى واكتشاف العالم</p></div>
+   <div class="actions"><button class="circle secondary">✕</button><button class="circle primary">♥</button></div>
+  </article>
+  <article class="card">
+   <div class="avatar">🌷</div>
+   <div class="card-content"><h3>نور · 25</h3><p>📍 دبي</p><p>أبحث عن حوار جميل واهتمامات مشتركة</p></div>
+   <div class="actions"><button class="circle secondary">✕</button><button class="circle primary">♥</button></div>
+  </article>
+ </div>
+ <div class="notice">
+  <h3>🔒 خصوصيتك أولويتنا</h3>
+  <p>الملفات المعروضة هنا أمثلة تصميمية وليست حسابات حقيقية.</p>
+ </div>
 </section>
 </main>
 
-<footer>
-  HELMI © 2026 ·
-  <span data-ar="للبالغين 18 عاماً فما فوق" data-en="For adults aged 18 and over">للبالغين 18 عاماً فما فوق</span>
-  <br><br>
-  <span data-ar="قد تبدأ قصتك الجميلة بلقاء ♥" data-en="Your beautiful story may begin with a meeting ♥">قد تبدأ قصتك الجميلة بلقاء ♥</span>
-</footer>
+<footer>HELMI © 2026 · للبالغين 18 عاماً فما فوق · قد تبدأ قصتك الجميلة بلقاء ♥</footer>
 
 <div class="modal" id="modal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()">×</button>
-    <h2 data-ar="مرحباً بك في حلمي ♥" data-en="Welcome to HELMI ♥">مرحباً بك في حلمي ♥</h2>
-    <p style="text-align:center;color:#c8bdd2" data-ar="التسجيل التجريبي - غير متصل بقاعدة البيانات بعد" data-en="Demo registration - not connected to the database yet">التسجيل التجريبي - غير متصل بقاعدة البيانات بعد</p>
-    <input type="text" placeholder="الاسم / Name">
-    <input type="email" placeholder="البريد الإلكتروني / Email">
-    <input type="password" placeholder="كلمة المرور / Password">
-    <button class="primary" onclick="alert(currentLang==='ar'?'هذه واجهة تجريبية فقط. سنربط التسجيل لاحقاً.':'This is a demo only. Registration will be connected later.')" data-ar="إنشاء حساب" data-en="Create account">إنشاء حساب</button>
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2>مرحباً بك في حلمي ♥</h2>
+  <div class="tabs">
+   <button class="primary" onclick="showTab('signup')">إنشاء حساب</button>
+   <button class="secondary" onclick="showTab('login')">تسجيل الدخول</button>
   </div>
+
+  <form id="signupForm">
+   <input id="signupEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+   <input id="signupPassword" type="password" placeholder="كلمة المرور (8 أحرف على الأقل)" minlength="8" autocomplete="new-password" required>
+   <label style="font-size:13px;color:#ddd">
+    <input id="adultCheck" type="checkbox" required style="width:auto">
+    أؤكد أن عمري 18 عاماً أو أكثر.
+   </label>
+   <button class="primary action" type="submit">إنشاء حساب</button>
+  </form>
+
+  <form id="loginForm" style="display:none">
+   <input id="loginEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+   <input id="loginPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+   <button class="primary action" type="submit">دخول</button>
+  </form>
+
+  <hr>
+  <button class="secondary action" onclick="googleLogin()">المتابعة باستخدام Google</button>
+  <p id="status" aria-live="polite"></p>
+ </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = 'https://aoahhyyqzbmkhybhsxas.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_c5p52LYN5RkebLZP4qwDyA_WOjnHyML';
+
+const supabase = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
 let currentLang='ar';
-let index=0;
 
-const profiles=[
- {name:'ليلى',age:26,city:'بغداد',emoji:'🌸',bio:'أحب السفر والقراءة والفن'},
- {name:'آدم',age:29,city:'باريس',emoji:'🌿',bio:'أحب الموسيقى واكتشاف العالم'},
- {name:'نور',age:25,city:'دبي',emoji:'🌷',bio:'أبحث عن حوار جميل واهتمامات مشتركة'}
-];
+function openModal(){
+ document.getElementById('modal').style.display='flex';
+ showTab('signup');
+}
+function closeModal(){
+ document.getElementById('modal').style.display='none';
+}
+function showTab(tab){
+ document.getElementById('signupForm').style.display=tab==='signup'?'block':'none';
+ document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+ setStatus('');
+}
+function setStatus(message){
+ document.getElementById('status').textContent=message;
+}
 
-function renderProfiles(){
- const box=document.getElementById('profiles');
- box.innerHTML='';
- profiles.forEach((p,i)=>{
-  box.innerHTML+=`
-  <article class="card">
-   <div class="avatar">${p.emoji}</div>
-   <div class="card-content">
-    <h3>${p.name} · ${p.age}</h3>
-    <p>📍 ${p.city}</p>
-    <p>${p.bio}</p>
-   </div>
-   <div class="actions">
-    <button class="circle pass" onclick="nextProfile()" aria-label="Skip">✕</button>
-    <button class="circle like" onclick="likeProfile()" aria-label="Like">♥</button>
-   </div>
-  </article>`;
+document.getElementById('signupForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const email=document.getElementById('signupEmail').value.trim();
+ const password=document.getElementById('signupPassword').value;
+ const adult=document.getElementById('adultCheck').checked;
+ if(!adult){setStatus('يجب تأكيد أن عمرك 18 عاماً أو أكثر.');return;}
+ setStatus('جارٍ إنشاء الحساب...');
+ const {data,error}=await supabase.auth.signUp({
+  email,
+  password,
+  options:{emailRedirectTo:window.location.origin+window.location.pathname}
  });
+ if(error){setStatus('تعذر التسجيل: '+error.message);return;}
+ if(data.session){
+  setStatus('تم إنشاء الحساب وتسجيل الدخول بنجاح.');
+ }else{
+  setStatus('تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط رابط التأكيد.');
+ }
+});
+
+document.getElementById('loginForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const email=document.getElementById('loginEmail').value.trim();
+ const password=document.getElementById('loginPassword').value;
+ setStatus('جارٍ تسجيل الدخول...');
+ const {error}=await supabase.auth.signInWithPassword({email,password});
+ if(error){setStatus('تعذر الدخول: '+error.message);return;}
+ setStatus('تم تسجيل الدخول بنجاح.');
+ closeModal();
+});
+
+async function googleLogin(){
+ setStatus('جارٍ الانتقال إلى Google...');
+ const {error}=await supabase.auth.signInWithOAuth({
+  provider:'google',
+  options:{redirectTo:window.location.origin+window.location.pathname}
+ });
+ if(error)setStatus('تعذر الدخول باستخدام Google: '+error.message);
 }
-function nextProfile(){
- index++;
- if(index>=profiles.length) index=0;
- alert(currentLang==='ar'?'تم تجاوز الملف التجريبي':'Demo profile skipped');
+
+async function logout(){
+ const {error}=await supabase.auth.signOut();
+ if(error){alert(error.message);return;}
+ updateAccount(null);
 }
-function likeProfile(){
- alert(currentLang==='ar'?'إعجاب تجريبي! التسجيل والمطابقة سيضافان لاحقاً.':'Demo like! Registration and matching will be added later.');
- nextProfile();
+
+function updateAccount(user){
+ const authButton=document.getElementById('authButton');
+ const logoutButton=document.getElementById('logoutButton');
+ const account=document.getElementById('account');
+ if(user){
+  authButton.style.display='none';
+  logoutButton.style.display='inline-block';
+  account.textContent='أهلاً بك! '+user.email;
+ }else{
+  authButton.style.display='inline-block';
+  logoutButton.style.display='none';
+  account.textContent='';
+ }
 }
+
+supabase.auth.onAuthStateChange((event,session)=>{
+ updateAccount(session?.user??null);
+});
+
+async function loadSession(){
+ const {data,error}=await supabase.auth.getSession();
+ if(error){console.error(error);return;}
+ updateAccount(data.session?.user??null);
+}
+loadSession();
+
 function toggleLanguage(){
  currentLang=currentLang==='ar'?'en':'ar';
  document.documentElement.lang=currentLang;
@@ -241,12 +235,9 @@ function toggleLanguage(){
  });
  document.querySelector('.lang').textContent=currentLang==='ar'?'EN':'AR';
 }
-function openModal(){document.getElementById('modal').style.display='flex'}
-function closeModal(){document.getElementById('modal').style.display='none'}
 document.getElementById('modal').addEventListener('click',e=>{
  if(e.target.id==='modal')closeModal();
 });
-renderProfiles();
 </script>
 </body>
 </html>
